@@ -5,7 +5,6 @@ import Link from "next/link";
 import type { LucideIcon } from "lucide-react";
 import type { ReactNode } from "react";
 import { useState } from "react";
-import { InteractiveDotGrid } from "@/components/interactive-dot-grid";
 import { WmsBrandLogo } from "@/components/wms-brand-logo";
 import { siteConfig } from "@/lib/site";
 import {
@@ -160,17 +159,10 @@ const accountabilityItems: IconItem[] = [
   },
 ];
 
-const leadOfferPoints = [
-  {
-    title: "Qualified home-service companies",
-    copy: "Built for companies with the capacity to answer, book, and serve more customers.",
-  },
-  { title: "One defined market", copy: "One defined market." },
-  { title: "One focused campaign", copy: "One focused campaign." },
-  {
-    title: "One measurable seven-day sprint",
-    copy: "One measurable seven-day sprint.",
-  },
+const managedServices = [
+  { title: "Capture inquiries", copy: "Connect website forms, calls, and chat to one CRM.", icon: PhoneCall },
+  { title: "Follow up and book", copy: "Set up reminders, text and email follow-up, and online scheduling.", icon: CalendarCheck2 },
+  { title: "See what needs attention", copy: "Track open estimates, next steps, and results in one place.", icon: BarChart3 },
 ];
 
 const systemGroups = [
@@ -256,14 +248,14 @@ function Header() {
   const [open, setOpen] = useState(false);
   const links = [
     ["Solutions", "#operating-system"],
-    ["How it works", "#process"],
-    ["25 Leads in 7 Days", siteConfig.onboardingUrl],
-    ["Client login", siteConfig.clientLoginUrl],
+    ["How It Works", "#process"],
+    ["Plans", siteConfig.onboardingUrl],
+    ["Client Login", siteConfig.clientLoginUrl],
   ];
 
   return (
-    <header className="sticky top-0 z-50 border-b border-white/[0.07] bg-[#06090b]/90 backdrop-blur-xl">
-      <div className="mx-auto flex h-[68px] max-w-[1180px] items-center justify-between px-5 sm:px-8">
+    <header className="sticky top-0 z-50 border-b border-white/10 bg-[#080e17]/95 backdrop-blur-md">
+      <div className="mx-auto flex h-[72px] max-w-[1180px] items-center justify-between gap-5 px-5 sm:px-8">
         <a
           href={siteConfig.onboardingUrl}
           aria-label="Start with Workplace Management Solutions"
@@ -271,18 +263,18 @@ function Header() {
         >
           <WmsMark />
         </a>
-        <nav aria-label="Primary navigation" className="hidden items-center gap-7 lg:flex">
+        <nav aria-label="Primary navigation" className="hidden items-center gap-8 lg:flex">
           {links.map(([label, href]) => (
             <a
               key={label}
-              className="text-xs font-medium text-[#a7b2b8] transition hover:text-white"
+              className="whitespace-nowrap text-sm font-medium text-slate-300 transition hover:text-white focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#73e4fa]"
               href={href}
             >
               {label}
             </a>
           ))}
-          <a href={siteConfig.onboardingUrl} className="wms-button min-h-10 px-5 text-xs">
-            Get started
+          <a href={siteConfig.onboardingUrl} className="wms-button min-h-10 rounded-lg! px-5!">
+            Get Started
           </a>
         </nav>
         <button
@@ -290,7 +282,7 @@ function Header() {
           aria-label={open ? "Close navigation" : "Open navigation"}
           aria-expanded={open}
           aria-controls="mobile-navigation"
-          className="grid h-11 w-11 place-items-center rounded-full border border-white/15 text-white lg:hidden"
+          className="grid h-11 w-11 place-items-center rounded-lg border border-white/15 text-white lg:hidden"
           onClick={() => setOpen((value) => !value)}
         >
           {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
@@ -318,7 +310,7 @@ function Header() {
               className="wms-button mt-2 min-h-12"
               onClick={() => setOpen(false)}
             >
-              Get started
+              Get Started
             </a>
           </div>
         </nav>
@@ -347,8 +339,8 @@ function SectionHeading({
   );
 }
 
-function WorkflowSnapshotLink({
-  children = "Get my Workflow Snapshot",
+function PlansLink({
+  children = "Explore WMS Plans",
   className = "",
 }: {
   children?: ReactNode;
@@ -765,7 +757,7 @@ function Footer() {
             Terms
           </Link>
           <a className="hover:text-white" href={siteConfig.onboardingUrl}>
-            25 Leads in 7 Days
+            Plans
           </a>
           <a className="hover:text-white" href={siteConfig.clientLoginUrl}>
             Client login
@@ -781,41 +773,51 @@ export function EcosystemExperience() {
     <main id="top" className="bg-[#06090b] text-white">
       <Header />
 
-      <section className="wms-grid-bg relative overflow-hidden border-b border-white/[0.06] px-5 py-20 sm:px-8 sm:py-28 lg:py-32">
-        <div className="wms-hero-glow" aria-hidden="true" />
-        <InteractiveDotGrid className="z-[1] [mask-image:radial-gradient(ellipse_at_center,black_42%,transparent_98%)]" />
-        <div className="relative z-10 mx-auto grid max-w-[1180px] gap-14 lg:grid-cols-[0.84fr_1.16fr] lg:items-center">
-          <div>
-            <p className="wms-kicker">Modern systems for small business</p>
-            <h1 className="wms-display mt-6 max-w-[680px]">
-              Modern enterprise solutions.{" "}
-              <span className="text-[#39d5f6]">Built for small business.</span>
+      <section
+        aria-labelledby="homepage-title"
+        className="relative isolate overflow-hidden border-b border-white/10 bg-[#0a111c] px-5 py-16 sm:px-8 sm:py-24 lg:py-28"
+      >
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,#142a43_0%,transparent_58%)] opacity-75"
+        />
+        <div className="mx-auto grid max-w-[1180px] items-center gap-12 lg:grid-cols-[1.08fr_0.92fr] lg:gap-16">
+          <div className="min-w-0">
+            <p className="text-xs font-semibold uppercase tracking-[0.17em] text-[#9ce8f8]">
+              Managed business systems
+            </p>
+            <h1 id="homepage-title" className="mt-5 max-w-[680px] text-[clamp(2.5rem,6vw,4.15rem)] leading-[1.06] font-semibold tracking-[-0.045em] text-balance text-white">
+              Turn more inquiries into <span className="text-[#73e4fa]">booked work.</span>
             </h1>
-            <p className="mt-7 max-w-xl text-lg leading-8 text-[#a7b2b8]">
-              WMS connects marketing, CRM, automation, communication, workflows, and reporting
-              into one managed system.
+            <p className="mt-6 max-w-[555px] text-base leading-7 text-slate-300 sm:text-lg sm:leading-8">
+              WMS sets up and supports the website, CRM, and follow-up tools that help small
+              businesses respond faster and keep track of every opportunity.
             </p>
-            <p className="mt-4 text-base text-[#718087]">
-              Get enterprise capability without the enterprise cost or complexity.
-            </p>
-            <p className="mt-2 text-base font-medium text-[#c9d1d5]">
-              Respond faster. Book more work. Run with less chaos.
-            </p>
-            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
-              <WorkflowSnapshotLink>Get my Workflow Snapshot</WorkflowSnapshotLink>
-              <a href="#process" className="wms-button-secondary">
-                See how it works
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <PlansLink className="rounded-lg!">See Plans &amp; Demo</PlansLink>
+              <a href="#process" className="wms-button-secondary rounded-lg!">
+                See How It Works
               </a>
             </div>
-            <div className="mt-10 grid max-w-xl grid-cols-3 border-t border-white/[0.08] pt-5 text-xs text-[#718087]">
-              <span>Capture every lead</span>
-              <span className="border-l border-white/[0.08] pl-4">Automate follow-up</span>
-              <span className="border-l border-white/[0.08] pl-4">See the whole workflow</span>
-            </div>
           </div>
-          <div className="pb-5">
-            <LeadCommandCenter />
-          </div>
+          <aside className="rounded-2xl border border-[#304255] bg-[#121d2b] p-6 shadow-[0_18px_48px_#060b1480] sm:p-8">
+            <p className="text-xs font-semibold uppercase tracking-[0.15em] text-[#9ce8f8]">
+              What we set up
+            </p>
+            <ul className="mt-2 divide-y divide-white/10">
+              {managedServices.map(({ title, copy, icon: Icon }) => (
+                <li key={title} className="flex gap-4 py-4 last:pb-0">
+                  <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#193243] text-[#9ce8f8]">
+                    <Icon className="size-4" aria-hidden="true" />
+                  </span>
+                  <div>
+                    <p className="font-semibold tracking-tight text-white">{title}</p>
+                    <p className="mt-1 text-sm leading-6 text-slate-300">{copy}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </aside>
         </div>
       </section>
 
@@ -1009,7 +1011,7 @@ export function EcosystemExperience() {
             <p className="mt-8 text-base font-medium text-white">
               Start with the Workflow Snapshot and identify what to fix first.
             </p>
-            <WorkflowSnapshotLink className="mt-7">Start my Workflow Snapshot</WorkflowSnapshotLink>
+            <PlansLink className="mt-7">Explore WMS Plans</PlansLink>
           </div>
           <SnapshotDiagnostic />
         </div>
@@ -1017,47 +1019,25 @@ export function EcosystemExperience() {
 
       <section className="wms-section wms-section-alt border-y border-white/[0.06]">
         <div className="mx-auto max-w-[1180px]">
-          <div className="grid gap-12 lg:grid-cols-[0.9fr_1.1fr] lg:items-end">
-            <SectionHeading
-              kicker="For home-service businesses"
-              title={
-                <>
-                  Need demand now? <span className="text-[#39d5f6]">25 leads in 7 days.</span>
-                </>
-              }
-              copy="Built for qualified home-service companies with the capacity to answer, book, and serve more customers. One defined market. One focused campaign. One measurable seven-day sprint."
-            />
-            <div className="rounded-xl border border-[#1a292f] bg-[#0d1418] p-5">
-              <div className="flex items-center justify-between border-b border-white/[0.07] pb-4">
-                <div>
-                  <p className="wms-console-label">Launch program</p>
-                  <p className="mt-1 text-sm font-medium text-white">Seven-day demand sprint</p>
-                </div>
-                <span className="rounded-full bg-[#39d5f6]/10 px-3 py-1 text-[10px] uppercase tracking-[0.14em] text-[#73e4fa]">
-                  Qualified companies
-                </span>
-              </div>
-              <div className="mt-4 grid gap-2 sm:grid-cols-2">
-                {leadOfferPoints.map((point, index) => (
-                  <article
-                    key={point.title}
-                    className="rounded-lg border border-white/[0.06] bg-white/[0.025] p-4"
-                  >
-                    <span className="font-mono text-[9px] text-[#4f6068]">0{index + 1}</span>
-                    <h3 className="mt-3 text-sm font-semibold text-white">{point.title}</h3>
-                    <p className="mt-2 text-xs leading-5 text-[#8d9ba2]">{point.copy}</p>
-                  </article>
-                ))}
-              </div>
-              <a
-                href={siteConfig.onboardingUrl}
-                className="wms-button mt-5 w-full"
-              >
-                Explore the program
-                <ArrowRight className="h-4 w-4" aria-hidden="true" />
-              </a>
+          <SectionHeading
+            kicker="A practical example"
+            title={<>Give every inquiry <span className="text-[#73e4fa]">a next step.</span></>}
+            copy="See how a missed call, website inquiry, or open estimate can move through one follow-up process."
+          />
+          <details className="mt-7 max-w-3xl rounded-xl border border-[#26384a] bg-[#101a27]">
+            <summary className="flex min-h-12 cursor-pointer list-none items-center justify-between gap-4 px-5 py-3 font-medium text-white">
+              View an example workflow
+              <ChevronDown className="h-4 w-4 shrink-0 text-[#73e4fa]" aria-hidden="true" />
+            </summary>
+            <div className="px-4 pb-4 sm:px-5">
+              <p className="mb-3 text-sm text-slate-300">Illustrative demo. No live customer data.</p>
+              <LeadCommandCenter />
             </div>
-          </div>
+          </details>
+          <a href={siteConfig.onboardingUrl} className="wms-button mt-6 rounded-lg!">
+            Explore WMS Plans
+            <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          </a>
         </div>
       </section>
 
@@ -1124,11 +1104,11 @@ export function EcosystemExperience() {
               Your next system should make work easier,{" "}
               <span className="text-[#39d5f6]">not add another login.</span>
             </h2>
-            <p className="mt-5 text-base text-[#a7b2b8]">Start with the Workflow Snapshot.</p>
+            <p className="mt-5 text-base text-[#a7b2b8]">See what WMS can set up for your business.</p>
           </div>
-          <WorkflowSnapshotLink className="w-full lg:w-auto">
-            Get my Workflow Snapshot
-          </WorkflowSnapshotLink>
+          <PlansLink className="w-full lg:w-auto">
+            See Plans &amp; Demo
+          </PlansLink>
         </div>
       </section>
 
